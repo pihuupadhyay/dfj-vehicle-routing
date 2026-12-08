@@ -21,11 +21,21 @@ On the simulated 12-customer benchmark, the optimizer cut total fleet distance b
 
 Both fleet methods delivered all **34 parcels** to the same **12 customers**, with three vans and a **12-parcel limit per van**. Each route starts and ends at the same depot. Percentages use unrounded distances. The demand is synthetic, and distances are straight-line estimates, not road mileage.
 
-## Historical delivery case study
+## Amazon last-mile case study
 
-On 12 anonymized stops sampled from one historical delivery route, the exact DFJ tour reduced **estimated driving time by 5.80%**: **90.15 minutes** versus **95.71 minutes** for nearest neighbor. Both methods use the same directional travel-time estimates. This is a one-van experiment on a subset of stops, not a comparison with the driver's recorded shift or a real-world fleet savings claim.
+**5 minutes and 33 seconds less estimated driving time on a tour drawn from real delivery data.** The [Amazon Last Mile Routing Research Challenge dataset](https://registry.opendata.aws/amazon-last-mile-challenges/) contains 9,184 historical routes operated in 2018 across five U.S. metropolitan areas. For a reproducible test, I selected one route using its sorted ID, then took its depot and the first 12 drop-off IDs in sorted order.
 
-Set `run_historical_demo = True` in the notebook to reproduce it. The notebook fetches the sample directly from the [2021 Amazon Last Mile Routing Research Challenge Dataset](https://registry.opendata.aws/amazon-last-mile-challenges/) (Amazon, supported by the MIT Center for Transportation and Logistics; [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)). The source files aren't stored in this repository.
+| One-van method | Estimated driving time |
+| --- | ---: |
+| Nearest neighbor | 95.71 min |
+| **Gurobi + DFJ (proven optimal)** | **90.15 min** |
+| **Reduction** | **5.80%** |
+
+The 13 locations produce **156 directed travel times**, including trips to and from the depot. For **all 78 location pairs**, the estimate differed depending on the direction of travel. Both methods use those same published estimates, visit each delivery stop once, and return to the same depot. Nearest neighbor picks the quickest next leg; Gurobi optimizes the whole tour and proved that no other ordering had a lower estimated cost for this instance.
+
+**What the result shows:** Better stop sequencing reduced estimated drive time on this subset. It does not measure the original driver’s shift, account for service times or delivery windows, or imply a 5.80% saving across Amazon’s fleet.
+
+**Reproduce it:** Set `run_historical_demo = True` in the notebook. It fetches the sample directly from Amazon’s public dataset, released with support from the MIT Center for Transportation and Logistics under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The source files are not stored in this repository.
 
 ## Repository
 
