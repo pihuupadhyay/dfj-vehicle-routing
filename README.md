@@ -1,11 +1,12 @@
+> **Indian Institute of Technology Delhi (IIT Delhi)**  
+> **MCL261 — Introduction to Operations Research**  
+> **Course project under Professor Varun Ramamohan**
+
 # Last-Mile Delivery Route Optimizer
 
-**Exact fleet routing with Gurobi and Dantzig–Fulkerson–Johnson (DFJ) cuts**
+This project applies the integer programming techniques from MCL261 to a practical delivery question: **which van should serve each customer, and in what order?** It starts with a one-van Travelling Salesperson Problem and extends it to a fleet with capacity limits. The notebook uses Gurobi and Dantzig–Fulkerson–Johnson (DFJ) cuts to find connected routes and compares them with a nearest-neighbor baseline.
 
-How much driving can a fleet avoid without adding vans or dropping deliveries? On a 12-stop benchmark, the optimizer cut modeled fleet mileage by **8.43%** versus capacity-aware nearest neighbor. Gurobi proved the resulting fleet plan optimal for this instance.
-
-**IIT Delhi · MCL261 — Introduction to Operations Research**  
-Course project under **Professor Varun Ramamohan**.
+On the simulated 12-customer benchmark, the optimizer cut total fleet distance by **8.43%** without adding vans or dropping deliveries. Gurobi proved the resulting fleet plan optimal for this instance.
 
 [**Open the notebook**](vehicle_routing_dfj.ipynb) · [Benchmark notes](docs/benchmark.md) · [Sample dataset](data/sample_deliveries.csv)
 
