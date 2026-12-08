@@ -20,6 +20,12 @@ Course project under **Professor Varun Ramamohan**.
 
 Both fleet methods delivered all **34 parcels** to the same **12 customers**, with three vans and a **12-parcel limit per van**. Each route starts and ends at the same depot. Percentages use unrounded distances. The demand is synthetic, and distances are straight-line estimates, not road mileage.
 
+## Historical delivery case study
+
+On 12 anonymized stops sampled from one historical delivery route, the exact DFJ tour reduced **estimated driving time by 5.80%**: **90.15 minutes** versus **95.71 minutes** for nearest neighbor. Both methods use the same directional travel-time estimates. This is a one-van experiment on a subset of stops, not a comparison with the driver's recorded shift or a real-world fleet savings claim.
+
+Set `run_historical_demo = True` in the notebook to reproduce it. The notebook fetches the sample directly from the [2021 Amazon Last Mile Routing Research Challenge Dataset](https://registry.opendata.aws/amazon-last-mile-challenges/) (Amazon, supported by the MIT Center for Transportation and Logistics; [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)). The source files aren't stored in this repository.
+
 ## Repository
 
 | Path | Contents |
